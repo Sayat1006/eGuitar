@@ -10,7 +10,7 @@ import { pluck, TIMBRES } from '../js/synth.js';
 const makeGame = () => {
   const g = {
     w: 1280, h: 720, sensitivity: 1, played: [], bends: [],
-    effects: { pluck() {} }, log() {},
+    effects: { pluck() {}, shake() {} }, log() {},
   };
   g.sound = {
     play: (key, timbre, midi, velocity, delay) => g.played.push({ key, midi, velocity, delay }),

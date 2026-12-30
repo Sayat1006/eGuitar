@@ -26,9 +26,13 @@ class Instrument {
 
   reset() {
     const { w, h } = this.game;
-    const [l, r] = [{ x: w * 0.17, y: h * 0.38 }, { x: w * 0.83, y: h * 0.48 }];
-    this.a = this.flipped ? { x: r.x, y: l.y } : l;
-    this.b = this.flipped ? { x: l.x, y: r.y } : r;
+    const [l, r] = [{ x: w * 0.18, y: h * 0.4 }, { x: w * 0.8, y: h * 0.47 }];
+    if (h > w * 1.1) { // телефон: ұзынырақ болуы үшін қиғаш
+      Object.assign(l, { x: w * 0.2, y: h * 0.21 });
+      Object.assign(r, { x: w * 0.73, y: h * 0.57 });
+    }
+    this.a = this.flipped ? { x: w - l.x, y: l.y } : l;
+    this.b = this.flipped ? { x: w - r.x, y: r.y } : r;
     this.#layout();
   }
 

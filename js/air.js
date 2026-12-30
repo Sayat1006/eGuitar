@@ -9,6 +9,7 @@ export class AirMode {
   constructor(game) {
     this.game = game;
     this.strings = [];
+    this.gone = []; // жойылып бара жатқан ішектер – жиырылу анимациясы үшін
     this.nextId = 1;
   }
 
@@ -24,6 +25,7 @@ export class AirMode {
 
   remove(s) {
     this.strings = this.strings.filter((o) => o !== s);
+    this.gone.push({ s, at: performance.now() });
     this.game.sound.stop(s.id, undefined, 0.05);
   }
 
@@ -78,6 +80,7 @@ export class AirMode {
       this.remove(s); // ұштарын біріктірсе, ішек жойылады
       this.game.log('ұштары бірікті', 'ішек жойылды');
     } else {
+      this.game.effects.shake(s.id, 0.35, 0.5);
       this.game.log('саусақ жіберілді', `ішек ілінді ${s.label}`);
     }
   }

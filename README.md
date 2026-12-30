@@ -25,8 +25,10 @@ npm test
 | `js/hands.js` | қолды кадр арасында тану, шымшу |
 | `js/air.js`, `js/instrument.js` | режимдер |
 | `js/synth.js`, `js/audio.js` | Karplus–Strong синтезі, Web Audio |
-| `js/render.js`, `js/effects.js` | Canvas 2D графикасы |
+| `js/scene.js`, `js/shape.js` | 3D аспап: пішін, морф, жарық (three.js) |
+| `js/render.js`, `js/effects.js` | Canvas 2D: ішектер, діріл, қол, ұшқындар |
+| `js/motion.js` | серіппелі қозғалыс |
 
 Камера бейнесі құрылғыдан шықпайды. MediaPipe әдепкіде Google-ге пайдалану метрикасын жібереді; `index.html` ішіндегі CSP оны бұғаттайды.
 
-`vendor/mediapipe` (1.5.0) – Apache-2.0, `LICENSE` пен `NOTICE` сонда.
+`vendor/` ішінде: MediaPipe 1.5.0 (Apache-2.0), three.js 0.188 (MIT, қажет бөлігі ғана жиналған), Geologica қарпі (OFL).
